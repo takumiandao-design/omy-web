@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン | OMY</title>
+
+    <link rel="stylesheet" href="../static/css/login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <h1>OMY</h1>
+            <p class="subtitle">勤怠管理システム</p>
+
+            <form onsubmit="return checkLogin()">
+
+                <!-- ユーザー名 -->
+                <div class="form-group">
+                    <label for="username">
+                        ユーザー名
+                        <span class="required">必須</span>
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="ユーザー名を入力してください"
+                           oninput="clearError('username')">
+                </div>
+
+                <!-- パスワード -->
+                <div class="form-group">
+                    <label for="password">
+                        パスワード
+                        <span class="required">必須</span>
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="パスワードを入力してください"
+                               oninput="clearError('password')">
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()">
+                            表示
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- エラーメッセージ -->
+                <p id="error-message"></p>
+
+                <!-- ログインボタン -->
+                <button type="submit"
+                        id="login-button"
+                        class="login-button">
+                    ログイン
+                </button>
+
+            </form>
+
+            <!-- 新規登録 -->
+            <p class="register-link">
+                アカウントをお持ちでない方は
+                <a href="#">新規登録</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+
+        // ログイン入力チェック
+        function checkLogin() {
+
+            const username =
+                document.getElementById("username");
+
+            const password =
+                document.getElementById("password");
+
+            const errorMessage =
+                document.getElementById("error-message");
+
+            const loginButton =
+                document.getElementById("login-button");
+
+            // エラーをリセット
+            username.classList.remove("input-error");
+            password.classList.remove("input-error");
+
+            errorMessage.classList.remove("show");
+
+            // 両方未入力
+            if (username.value.trim() === "" &&
+                password.value === "") {
+
+                showError(
+                    "ユーザー名とパスワードを入力してください"
+                );
+
+                username.classList.add("input-error");
+                password.classList.add("input-error");
+
+                return false;
+            }
+
+            // ユーザー名未入力
+            if (username.value.trim() === "") {
+
+                showError("ユーザー名を入力してください");
+
+                username.classList.add("input-error");
+
+                return false;
+            }
+
+            // パスワード未入力
+            if (password.value === "") {
+
+                showError("パスワードを入力してください");
+
+                password.classList.add("input-error");
+
+                return false;
+            }
+
+            // ログイン処理中の表示
+            loginButton.disabled = true;
+            loginButton.textContent = "ログイン処理中...";
+
+            // 仮の入力チェック処理
+            setTimeout(function() {
+
+                alert("入力チェックに成功しました！");
+
+                loginButton.disabled = false;
+                loginButton.textContent = "ログイン";
+
+            }, 1000);
+
+            return false;
+        }
+
+        // エラーメッセージ表示
+        function showError(message) {
+
+            const errorMessage =
+                document.getElementById("error-message");
+
+            errorMessage.textContent = message;
+
+            errorMessage.classList.add("show");
+        }
+
+        // 入力したらエラーを解除
+        function clearError(id) {
+
+            const input = document.getElementById(id);
+
+            input.classList.remove("input-error");
+
+            const username =
+                document.getElementById("username");
+
+            const password =
+                document.getElementById("password");
+
+            const errorMessage =
+                document.getElementById("error-message");
+
+            if (username.value.trim() !== "" &&
+                password.value !== "") {
+
+                errorMessage.classList.remove("show");
+
+            }
+        }
+
+        // パスワード表示・非表示
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const button =
+                document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.textContent = "非表示";
+
+            } else {
+
+                password.type = "password";
+                button.textContent = "表示";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
