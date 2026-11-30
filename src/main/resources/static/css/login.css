@@ -1,0 +1,178 @@
+/* 全体設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Meiryo", sans-serif;
+    background-color: #f1f4f9;
+    color: #333;
+}
+
+/* 画面全体 */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ログインカード */
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* タイトル */
+h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 32px;
+    color: #203864;
+}
+
+.subtitle {
+    margin-bottom: 35px;
+    text-align: center;
+    color: #666;
+}
+
+/* 入力欄 */
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #356ac3;
+}
+
+/* パスワード入力欄 */
+.password-wrapper {
+    display: flex;
+    gap: 8px;
+}
+
+.password-wrapper input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* パスワード表示・非表示ボタン */
+.toggle-password {
+    width: 75px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #6c757d;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background-color: #555;
+}
+
+/* ログインボタン */
+.login-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #203864;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #31558f;
+}
+
+/* ボタン無効状態 */
+.login-button:disabled {
+    background-color: #8b9bb5;
+    cursor: not-allowed;
+}
+
+/* エラーメッセージ */
+#error-message {
+    display: none;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    color: #d93025;
+    background-color: #fde8e7;
+    border: 1px solid #f5b5b1;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* エラー表示中 */
+#error-message.show {
+    display: block;
+}
+
+/* 入力エラー時の枠線 */
+.input-error {
+    border: 2px solid #d93025 !important;
+    background-color: #fff8f8;
+}
+
+/* 必須マーク */
+.required {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 2px 6px;
+    color: #d93025;
+    background-color: #fde8e7;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+/* 新規登録リンク */
+.register-link {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.register-link a {
+    color: #356ac3;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 480px) {
+    .login-card {
+        padding: 25px;
+    }
+}
